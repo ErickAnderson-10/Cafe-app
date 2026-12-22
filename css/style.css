@@ -1,0 +1,264 @@
+:root{
+    --fuenteHeadeing: 'PT Sans', sans-serif;
+    --fuenteParrafos: 'Open Sancs', sans-serif;
+
+    --primario:#784d3c;
+    --blanco: #ffffff;
+    --negro: #000000;
+    --gris: #e1e1e1;
+}
+html {
+    box-sizing: border-box;
+    font-size: 62.5%;
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+body{
+    font-family: var(--fuenteParrafos);
+    font-size: 1.6rem;
+    line-height: 2;
+}
+
+/**Globales**/
+.contenedor{
+    /*max-width: 120rem;
+    width: 90%;*/
+    width: min(90%,120rem); /*Aplica el menor valor, Es lo mismo solo que en una linea*/
+    margin: 0 auto;
+}
+a{
+    text-decoration: none;
+}
+h1,h2,h3,h4{
+    font-family: var(--fuenteHeadeing);
+    line-height: 1.2;
+}
+h1{
+    font-size: 4.8rem;
+}
+h2{
+    font-size: 4rem;
+}
+h3{
+    font-size: 3.2rem;
+}
+h4{
+    font-size: 2.8rem;
+}
+img{
+    max-width: 100%;
+}
+/**Utilidades*/
+.no-margin{
+    margin: 0;
+}
+/*Todos los headers agregan algo de margen*/
+.no-padding{
+    padding: 0;
+}
+.centrar-texto{
+    text-align: center;
+}
+/*HEADER*/
+/*En código html lo podrías hacer con el picture, pero en código css lo puedes hacer con modernizr de java script*/
+.webp .header {
+    background-image: url(../img/banner.webp);
+}
+.no-webp .header {
+    background-image: url(../img/banner.jpg);
+}
+
+.header{
+    height: 60rem;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+/*background-position center center hacer que siempre aparezca en centro de tu imagen*/
+.header__texto{
+    text-align: center;
+    color: var(--blanco);
+    margin-top: 5rem;
+}
+.header__texto h2{
+    line-height: 5rem;
+}
+@media (min-width: 768px) {
+    .header__texto{
+        margin-top: 15rem;
+    }
+}
+
+/*NAV*/
+@media (min-width: 768px) {
+    .barra{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+}
+.logo{
+    color: var(--blanco);
+}
+.logo__nombre{
+    font-weight: 400;
+
+}
+.logo__bold{
+    font-weight: 700;
+}
+.barra{
+    text-align: center;
+}
+@media (min-width: 768px) {
+    .navegacion{
+        display: flex;
+        gap: 1rem;
+    }
+
+}
+.navegacion{
+    margin-top: 2rem;
+}
+.navegacion__enlace{
+    color: var(--blanco);
+    display: block;
+}
+/*Main*/
+@media (min-width: 768px) {
+    .contenedor-principal{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: 4rem;
+    }
+}
+.entrada{
+    border-bottom: 1px solid var(--gris);
+    margin-bottom: 2rem;
+}
+.entrada:last-of-type{
+    border-bottom: none;
+    margin-bottom: 0;
+}
+.boton{
+    display: block;/*Xq quiero que ocupe todo el espacio en celulares*/
+    color: var(--blanco);
+    padding: .5rem 3rem;
+    text-align: center;
+    font-weight: 700;
+    font-family: var(--fuenteHeadeing);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+@media (min-width: 768px) {
+    .boton{
+        display: inline-block; /*Los display inline son inmunes al margin y width, para ello tendrías que cambiarlo a un inline-block. Un inline toma el espacio que requieres, un inline block hace lo mismo pero te respeta el width y el margin*/
+    }
+}
+.boton--primario{
+    background-color: var(--negro);
+}
+
+/*SIDEBAR*/
+.boton--secundario{
+    background-color: var(--primario);
+}
+.cursos{
+    list-style: none;
+}
+.widget-curso{
+    border-bottom: 1px solid var(--gris);
+    margin-bottom: 1rem;
+}
+.widget-curso:last-of-type{
+    border-bottom: 0;
+    margin-bottom: 0;
+}
+.widget-curso__label{
+    font-family: var(--fuenteHeadeing);
+    font-weight: 700;
+}
+.widget-curso__info{
+    font-weight: 400;
+}
+/*FOOTER*/
+.footer{
+    background-color: var(--negro);
+}
+.barra--footer{
+    margin-top: 5rem;
+    padding: 2rem 0rem;
+}
+
+/*NOTROSO*/
+@media (min-width: 768px) {
+    .sobre-nosotros{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    column-gap: 2rem;
+    }
+}
+
+/*Cursos*/
+@media (min-width: 768px) {
+    .curso{
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        column-gap: 2rem;
+    }
+}
+
+.curso{
+    margin: 2rem 0;
+    border-bottom: 1px solid #e1e1e1;
+}
+.curso:last-of-type{
+    margin:0;
+    border-bottom: 0;
+}
+
+.curso__label{
+    font-family: var(--fuenteHeadeing);
+    font-weight: 700;
+}
+.curso__info{
+    font-weight: 400;
+}
+
+/*Contacto*/
+.contacto-bg{
+    background-image: url(../img/contacto.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 30rem;
+}
+.formulario{
+    background-color: var(--blanco);
+    width: 95%;
+    padding: 3rem;
+    margin:-5rem auto 0 auto;
+}
+.campo{
+    display: flex;
+    margin-bottom: 2rem;
+}
+.campo__label{
+    flex: 0 0 9rem;
+    text-align: right;
+    padding-right: 2rem;
+}
+/*El primer 0 es de crecimiento, y el primer numero después del flex es también de crecimiento, lo que indica que por cada 0 de crecimietno de campo__label habrá un 1 de crecimiento de campo__field*/
+.campo__field{
+    flex: 1;
+}
+.campo__field--textarea{
+    flex: 1;
+    height: 18rem;
+}
+.boton--contacto{
+    border: none;
+}
+.boton--contacto:hover{
+    cursor: pointer;
+}

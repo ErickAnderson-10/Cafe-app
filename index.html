@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--Este meta sirve para el idioma-->
+    <meta charset="UTF-8">
+    <!--Este meta es para que este sitio se vea bien en un dispositivo movil. Si borro esta etiqueta, se vería mal en un móvil, es importante. Se va a encargar de que el contenido se muestre de forma proporcional-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Café</title>
+    <!--SEO-->
+    <!--Esto le dará una descripción de qué trata el sitio web-->
+    <meta name="description" content="Página web de blog de café">
+
+    <!--PREFETCH-->
+
+    <!--La pagina al cual el usuario va a visitar después, se carga esta página también, entonces la experiencia en entrar a la otra página va a ser más rápida. Si lo haces con todas las páginas se perdería el sentido, por ende tien que ser con la página que le sigue al usuario -->
+    <link rel="prefetch" href="nosotros.html" as="document">
+
+    <!--PRELOAD-->
+
+    <!--rel nos dice qué relación tiene este archivo con el documento-->
+    <!--as: cómo quieres cargarlo, en este caso como una hoja de estilos -->
+    <!--Primero haces esto y luego recién cargas la hoja de estilos, por eso es como hacerlo en 2 partes-->
+    <link rel="preload" href="css/normalize.css" as="style">
+    <link href="./css/normalize.css" rel="stylesheet">
+
+    <link rel="preload" href="css/style.css" as="style">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!--Cuando es una librería(viene de otro dominio) se hace de otra forma-->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=PT+Sans:wght@400;700&display=swap" crossorigin="crossorigin" as="font">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="preload" href="img/blog1.jpg" as="image">
+</head>
+<body>
+    <header class="header">
+        <div class="contenedor">
+            <div class="barra">
+                <a href="index.html" class="logo">
+                    <h1 class="logo__nombre no-margin">Blog<span class="logo__bold">DeCafé</span></h1>
+                </a>
+                
+                <nav class="navegacion">
+                    <a class="navegacion__enlace" href="nosotros.html">Nosotros</a>
+                    <a class="navegacion__enlace" href="cursos.html">Cursos</a>
+                    <a class="navegacion__enlace" href="contacto.html">Contacto</a>
+                </nav>
+                
+            </div><!--.barra-->
+        </div> <!--.contenedor-->
+
+        <div class="header__texto">
+            <h2 class="no-margin">Blog de café con consejos y cursos</h2>
+            <p>Aprende de los expertos con las mejores recetas y consejos</p>
+        </div>
+    </header>
+
+    <div class="contenedor contenedor-principal">
+        <main class="blog">
+            <h3>Nuestro Blog</h3> 
+            <!--Cuando tienes un blog, entradas en un foro, noticias. Se coloca en article-->
+            <article class="entrada">
+                <!--El picture es similar a una img solo que soporta diferentes formatos. Hay muchos navegadores y cada uno va a cargar el formato que sea mejor para él-->
+                <div class="entrada__imagen">
+                    <picture>
+                        <!--srcset: si el navegador soporta esta imagenm entonces que la cargue-->
+                        <!--type="image/webp" es como el mime type de un archivo, qué tipo de archivo es y cómo debe traralo el navegador o el servidor-->
+                        <!--webp es más ligera q jpg, pero el jpg sí lo soportan todos los navegadores, webp es una extención para tener imágenes con la misma calidad pero optimizadas para la web-->
+                        <source loading="lazy" srcset="img/blog1.webp" type="image/webp">
+                        <!--Coloca la imagen dentro de un div, porque aveces pasa que cuando quieres darle estilo a la imagen, en la parte de abajo sale una linea media rara-->
+                        <!--Nos carga tmb el blog1.jpg xq ese lo tenemos como preload-->
+                        <img loading="lazy" src="./img/blog1.jpg" alt="imagen blog">
+                    </picture>
+                </div>
+                <div class="entrada__contenido">
+                    <h4 class="no-margin">Tipos de Granos de Café</h4>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur ut non corporis architecto eos, quisquam perferendis, exercitationem numquam quasi nisi ipsa aperiam perspiciatis est incidunt cupiditate distinctio laudantium similique consectetur.</p>
+                    <a href="entrada.html" class="boton boton--primario">Leer entrada</a>
+                </div>
+            </article><!--.entrada-->
+
+            <article class="entrada">
+                <div class="entrada__imagen">
+                    <picture>
+                        <source loading="lazy" srcset="img/blog2.webp" type="image/webp">
+                        <img loading="lazy" src="./img/blog2.jpg" alt="imagen blog">
+                    </picture>
+                </div>
+                <div class="entrada__contenido">
+                    <h4 class="no-margin">3 Deliciosas Recetas de Café</h4>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur ut non corporis architecto eos, quisquam perferendis, exercitationem numquam quasi nisi ipsa aperiam perspiciatis est incidunt cupiditate distinctio laudantium similique consectetur.</p>
+                    <a href="entrada.html" class="boton boton--primario">Leer entrada</a>
+                </div>
+            </article><!--.entrada-->
+
+            <article class="entrada">
+                <div class="entrada__imagen">
+                    <picture>
+                        <source loading="lazy" srcset="img/blog3.webp" type="image/webp">
+                        <img loading="lazy" src="./img/blog3.jpg" alt="imagen blog">
+                    </picture>
+                </div>
+                <div class="entrada__contenido">
+                    <h4 class="no-margin">Beneficios del Café</h4>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur ut non corporis architecto eos, quisquam perferendis, exercitationem numquam quasi nisi ipsa aperiam perspiciatis est incidunt cupiditate distinctio laudantium similique consectetur.</p>
+                    <a href="entrada.html" class="boton boton--primario">Leer entrada</a>
+                </div>
+            </article><!--.entrada-->
+        </main>
+
+        <aside class="sidebar">
+            <h3>Nuestros Cursos y Talleres</h3>
+            <!--Cuando tienes un elemento que está como enlistado, es buena idea ponerlo en una lista (ul/ol)-->
+            <ul class="cursos no-padding">
+                <li class="widget-curso">
+                    <h3 class="no-margin">Técnicas de Extracción de Café</h3>
+                    <p class="widget-curso__label">Precio: <span class="widget-curso__info">Gratis</span></p>
+                    <p class="widget-curso__label">Cupo: <span class="widget-curso__info">20</span></p>
+                    <a href="entrada.html" class="boton boton--secundario">Más Información</a>
+                </li>
+                <li class="widget-curso">
+                    <h3 class="no-margin">Recetas de Café para Principiantes</h3>
+                    <p class="widget-curso__label">Precio: <span class="widget-curso__info">Gratis</span></p>
+                    <p class="widget-curso__label">Cupo: <span class="widget-curso__info">20</span></p>
+                    <a href="entrada.html" class="boton boton--secundario">Más Información</a>
+                </li>
+            </ul>
+        </aside>
+    </div><!--.contenedor-->
+    
+    <footer class="footer">
+        <div class="contenedor">
+            <div class="barra barra-footer">
+                <a href="index.html" class="logo">
+                    <h1 class="logo__nombre no-margin">Blog<span class="logo__bold">DeCafé</span></h1>
+                </a>
+                
+                <nav class="navegacion">
+                    <a class="navegacion__enlace" href="nosotros.html">Nosotros</a>
+                    <a class="navegacion__enlace" href="cursos.html">Cursos</a>
+                    <a class="navegacion__enlace" href="contacto.html">Contacto</a>
+                </nav>
+                
+            </div><!--.barra-->
+        </div> <!--.contenedor-->
+    </footer>
+    <!--El código css se agrega en la parte superior, y por regla el código js se agrega en la parte inferior antes del fin del body-->
+    <!--JS-->
+
+    <script src="js/modernizr.js"></script>
+    <!--Si en los elementos del navegador te aparece webp al costado de html, es porque el navegador sí soporta webp, si no soporta webp te dirá "nowebp" y este webp estará pegado como una clase, entonces lo puedes seleccionar desde el css-->
+</body>
+</html>
